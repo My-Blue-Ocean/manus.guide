@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manus: Zero to Hero | Hand Off Whole Tasks to an AI Agent</title>
+<meta name="description" content="A friendly, step-by-step guide for beginners on Manus, the AI agent: credits, first tasks, writing good tasks, research and slides, building websites, scheduled tasks, and staying safe.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manus: Zero to Hero">
+<meta property="og:description" content="Hand off whole tasks to the Manus AI agent, one simple level at a time.">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Cpath d='M18 40l10-18 8 12 5-7 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1f2328; --muted:#5a6270;
+  --border:#e2dfd6; --brand:#2f6f6a; --brand-2:#c9792b; --brand-soft:#e3f0ee;
+  --tip:#2f6f6a; --tip-bg:#e6f2f0; --warn:#9a4d0b; --warn-bg:#fbefe1; --check:#3d5a99; --check-bg:#e9eef9;
+  --code-bg:#1e2430; --code-text:#e6e9ef; --c-tag:#7fc8f8; --c-attr:#f5c26b; --c-str:#a8e0a0; --c-com:#8a94a6; --c-cmd:#f39ab8;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#232832; --text:#e7e9ee; --muted:#a3abb8;
+  --border:#2e3440; --brand:#6cc3b9; --brand-2:#f0a95c; --brand-soft:#1f3532;
+  --tip:#7fd3c8; --tip-bg:#1b2f2d; --warn:#f3b36f; --warn-bg:#352718; --check:#9db7f5; --check-bg:#1e2740;
+  --code-bg:#0f1218; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{flex:none}
+.top .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.toc{position:sticky;top:calc(var(--header-h) + 20px);align-self:start;max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;padding:8px 4px 24px 0}
+.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.toc .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.toc a.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.toc .overall{margin:16px 12px 0;font-size:.85rem;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+
+main{min-width:0;padding-bottom:80px}
+
+/* Hero */
+.hero{margin:32px 0 8px;padding:48px 40px;border-radius:24px;background:
+  radial-gradient(1200px 300px at 100% 0,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 60%),
+  linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 1.2em;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+.hero > svg{width:100%;height:auto}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.path li{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Sections */
+section.level{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 40px;margin:28px 0;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 10px;border-radius:16px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:1.15rem}
+.level-head h2{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.01em}
+.level-head .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.level-head > div{flex:1;min-width:220px}
+.goal{margin:20px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.goal strong{color:var(--brand)}
+h3{font-size:1.2rem;margin:1.6em 0 .4em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps > li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps > li:last-child::after{display:none}
+kbd,.ui{font-family:var(--font);font-size:.85em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.ui{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+dfn{font-style:normal;font-weight:600;border-bottom:2px dotted var(--brand-2)}
+
+/* Callouts */
+.callout{display:flex;gap:14px;margin:18px 0;padding:14px 18px;border-radius:12px;border-left:4px solid;font-size:.97rem}
+.callout svg{flex:none;margin-top:4px}
+.callout p{margin:0}
+.callout .t{font-weight:700;display:block}
+.tip{background:var(--tip-bg);border-color:var(--tip)} .tip .t,.tip svg{color:var(--tip)}
+.warn{background:var(--warn-bg);border-color:var(--warn)} .warn .t,.warn svg{color:var(--warn)}
+.check{background:var(--check-bg);border-color:var(--check)} .check .t,.check svg{color:var(--check)}
+
+/* Code */
+.code{position:relative;margin:16px 0;border-radius:12px;background:var(--code-bg);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:#9aa4b5;border-bottom:1px solid rgba(255,255,255,.07)}
+.copy{border:1px solid rgba(255,255,255,.15);background:transparent;color:#d5dbe5;border-radius:8px;padding:4px 10px;font:600 .78rem var(--font);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.code pre{margin:0;padding:16px;overflow:auto}
+.code code{background:none;padding:0;color:var(--code-text);font-size:.85rem;line-height:1.65}
+.tok-tag{color:var(--c-tag)} .tok-attr{color:var(--c-attr)} .tok-str{color:var(--c-str)} .tok-com{color:var(--c-com);font-style:italic} .tok-cmd{color:var(--c-cmd);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+/* Quiz + complete */
+.quiz{margin-top:28px;padding:20px 22px;border-radius:12px;border:1px dashed var(--border)}
+.quiz h3{margin-top:0}
+.quiz details{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details p{margin:8px 0 0;color:var(--muted)}
+.mistake{margin-top:20px}
+.complete{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.complete input{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.complete label{font-weight:600;cursor:pointer}
+.complete .done-msg{color:var(--brand);font-size:.9rem;display:none}
+.complete input:checked ~ .done-msg{display:inline}
+
+/* Glossary + cheat */
+dl.gloss{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;margin:0}
+dl.gloss dt{font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid var(--border)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cheat div{padding:16px;border-radius:12px;background:var(--surface-2)}
+.cheat h4{margin:0 0 6px;font-size:1rem;color:var(--brand)}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  #menuBtn{display:inline-flex}
+  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+    padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
+  nav.toc.open{transform:none}
+  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim.show{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero > svg{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  section.level{padding:24px 18px}
+  .brand .long{display:none}
+  .btn.ghost{margin:10px 0 0}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  ol.steps > li{padding-left:40px}
+}
+@media print{
+  header.top,nav.toc,.copy,.to-top,.complete,.scrim,.btn{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:12pt}
+  section.level,.hero{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;background:#fff}
+  .quiz details{display:block} .quiz details > *{display:block}
+  .code{background:#f4f4f4} .code code{color:#000} .code .bar{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M18 40l10-18 8 12 5-7 7 13z" fill="#fff"/></svg>
+    <span>Manus <span class="long">· Zero to Hero</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Your path</h2>
+    <ol id="tocList">
+      <li><a href="#level-0"><span class="dot">0</span>What is Manus?</a></li>
+      <li><a href="#level-1"><span class="dot">1</span>Sign up and credits</a></li>
+      <li><a href="#level-2"><span class="dot">2</span>Your first task</a></li>
+      <li><a href="#level-3"><span class="dot">3</span>Write good tasks</a></li>
+      <li><a href="#level-4"><span class="dot">4</span>Research and slides</a></li>
+      <li><a href="#level-5"><span class="dot">5</span>Build a website</a></li>
+      <li><a href="#level-6"><span class="dot">6</span>Files and schedules</a></li>
+      <li><a href="#level-7"><span class="dot">7</span>Hero level</a></li>
+      <li><a href="#troubleshooting"><span class="dot">?</span>Troubleshooting</a></li>
+      <li><a href="#cheat-sheet"><span class="dot">★</span>Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="dot">A</span>Glossary</a></li>
+    </ol>
+    <div class="overall">
+      <span id="overallText">0 of 8 levels complete</span>
+      <div class="meter"><span id="overallMeter"></span></div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A beginner's guide · No experience needed</div>
+        <h1>Hand off whole tasks to Manus, the AI agent</h1>
+        <p>Manus is an <strong>AI agent</strong>. A chatbot answers you; an agent goes and <em>does the work</em>. It uses its own cloud computer to search the web, read pages, write files, build slides or a website, and hand you the finished result. This guide takes you from your first task to using Manus wisely and safely. Each level has a clear goal, simple steps, a checkpoint and a quick quiz.</p>
+        <a class="btn" href="#level-0">Start at Level 0
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#cheat-sheet">Jump to cheat sheet</a>
+        <ul class="path" aria-label="Levels in this guide">
+          <li>Basics</li><li>Sign up</li><li>First task</li><li>Good tasks</li><li>Research</li><li>Build</li><li>Automate</li><li>Hero</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of an AI agent working through a checklist on its own computer">
+        <rect x="10" y="20" width="300" height="200" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="26" y="40" width="120" height="160" rx="10" fill="var(--brand-soft)"/>
+        <path d="M40 66l5 5 9-9" fill="none" stroke="var(--brand-2)" stroke-width="3" stroke-linecap="round"/><rect x="62" y="62" width="70" height="7" rx="3" fill="var(--border)"/>
+        <path d="M40 96l5 5 9-9" fill="none" stroke="var(--brand-2)" stroke-width="3" stroke-linecap="round"/><rect x="62" y="92" width="60" height="7" rx="3" fill="var(--border)"/>
+        <circle cx="47" cy="126" r="6" fill="none" stroke="var(--brand)" stroke-width="3"/><rect x="62" y="122" width="66" height="7" rx="3" fill="var(--border)"/>
+        <circle cx="47" cy="156" r="6" fill="none" stroke="var(--border)" stroke-width="3"/><rect x="62" y="152" width="54" height="7" rx="3" fill="var(--border)"/>
+        <rect x="160" y="40" width="134" height="100" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="160" y="40" width="134" height="18" rx="9" fill="var(--brand)"/>
+        <rect x="172" y="70" width="80" height="7" rx="3" fill="var(--border)"/><rect x="172" y="84" width="100" height="7" rx="3" fill="var(--border)"/><rect x="172" y="98" width="70" height="7" rx="3" fill="var(--border)"/>
+        <rect x="160" y="152" width="134" height="48" rx="10" fill="color-mix(in srgb,var(--brand-2) 25%,transparent)"/>
+        <rect x="174" y="166" width="30" height="22" rx="4" fill="var(--brand-2)"/><rect x="212" y="166" width="30" height="22" rx="4" fill="var(--brand)"/><rect x="250" y="166" width="30" height="22" rx="4" fill="var(--brand-soft)"/>
+      </svg>
+    </div>
+
+    <!-- LEVEL 0 -->
+    <section class="level" id="level-0" aria-labelledby="h-l0">
+      <div class="level-head"><span class="badge">L0</span><div><h2 id="h-l0">What is Manus?</h2><p class="sub">The big picture, in plain English. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Understand what an AI agent is, what Manus is good at, and how it is different from a chatbot.</p>
+
+      <h3>Words you need first</h3>
+      <ul>
+        <li>An <dfn>AI agent</dfn> is an AI that takes steps on its own to finish a job, not just answer a question.</li>
+        <li>A <dfn>task</dfn> is one job you give Manus, like "Research free streaming tools for a small church and make a comparison table."</li>
+        <li><dfn>Credits</dfn> are what Manus uses to pay for work. Bigger tasks use more credits.</li>
+        <li>The <dfn>cloud computer</dfn> (or sandbox) is Manus's own computer on the internet, where it browses and works.</li>
+      </ul>
+
+      <h3>Chatbot or agent?</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Chatbot (Gemini, Claude, ChatGPT)</th><th>Agent (Manus)</th></tr></thead>
+        <tbody>
+          <tr><td>You ask, it answers</td><td>You give a goal, it plans and works through many steps</td></tr>
+          <tr><td>Usually seconds</td><td>Minutes, sometimes longer, and you can walk away</td></tr>
+          <tr><td>Gives text</td><td>Delivers files: reports, spreadsheets, slides, websites</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>About the company</h3>
+      <p>Manus was launched in 2025 by a startup. News reports say a 2025 deal for Meta to buy it was called off in 2026, and Manus now runs as an independent company. Ownership and plans can change. Read its privacy policy, and don't upload anything sensitive (see Level 7).</p>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You can explain in one sentence: "Manus is an AI agent that does whole tasks on its own computer and gives me the finished files."</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What makes an agent different from a chatbot?</summary><p>An agent plans and takes many steps on its own to finish a job, and delivers files.</p></details>
+        <details><summary>2. What are credits?</summary><p>What Manus uses to pay for work. Bigger tasks use more.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-0" data-level="0"><label for="done-0">Mark Level 0 complete</label><span class="done-msg">Nice work! 🎉</span></div>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section class="level" id="level-1" aria-labelledby="h-l1">
+      <div class="level-head"><span class="badge">L1</span><div><h2 id="h-l1">Sign up and understand credits</h2><p class="sub">Get started. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Create a Manus account and know how credits work, so you don't run out by surprise.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://manus.im" target="_blank" rel="noopener">manus.im</a> and click <span class="ui">Sign up</span>. Sign in with Google or your email.</li>
+        <li>Phone: install the <strong>Manus</strong> app from the App Store or Google Play.</li>
+        <li>Find your credit balance (usually by your profile picture). Free accounts get a small number of credits that refresh each day. Paid plans give more.</li>
+        <li>Look at <span class="ui">Settings</span> and set your language and notification preferences.</li>
+      </ol>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Plan</th><th>Roughly what you get</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>Daily credits for small tasks, one task at a time</td></tr>
+          <tr><td>Paid (Pro and up)</td><td>Many more credits, stronger models, more tasks at once</td></tr>
+        </tbody>
+      </table></div>
+      <p>Plans and credit amounts change often. Check <a href="https://manus.im/pricing" target="_blank" rel="noopener">manus.im/pricing</a> for today's details.</p>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Giving a huge, vague task on the free plan and running out of credits halfway. <strong>Fix:</strong> start small and clear. Watch how many credits a task used.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your Manus account open, and you can see your credit balance.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Where do you sign up?</summary><p>manus.im</p></details>
+        <details><summary>2. Why start with small tasks?</summary><p>So you learn how many credits tasks use and don't run out halfway.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-1" data-level="1"><label for="done-1">Mark Level 1 complete</label><span class="done-msg">Ready! 🚀</span></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level" id="level-2" aria-labelledby="h-l2">
+      <div class="level-head"><span class="badge">L2</span><div><h2 id="h-l2">Your first task</h2><p class="sub">Watch the agent work. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Give Manus a small task, watch it plan and work, and download the result.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Type a small, clear task in the box. Try:</li>
+      </ol>
+      <div class="code"><div class="bar"><span>First task</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Find 5 free tools a small church can use to stream services online. Make a simple table with: tool name, website, what's free, main limit, and how easy it is for beginners. Give me the table as a Google Sheets–ready file.</code></pre></div>
+      <ol class="steps" start="2">
+        <li>Manus makes a <strong>plan</strong> (a short to-do list) and starts working. Watch the steps tick off.</li>
+        <li>Click the computer view to see what it's doing: which pages it opens and what it writes.</li>
+        <li>If it asks you a question, answer it. You can also type a message to steer it while it works.</li>
+        <li>When it finishes, open the files it made and download them.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>You don't have to watch. Close the tab and come back. Manus keeps working and tells you when it's done.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A finished task with a plan, the steps it took, and a file you downloaded.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What does Manus make before it starts working?</summary><p>A plan: a short to-do list.</p></details>
+        <details><summary>2. Can you steer Manus while it works?</summary><p>Yes. Type a message, or answer its questions.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-2" data-level="2"><label for="done-2">Mark Level 2 complete</label><span class="done-msg">First task done! ✅</span></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level" id="level-3" aria-labelledby="h-l3">
+      <div class="level-head"><span class="badge">L3</span><div><h2 id="h-l3">Write good tasks</h2><p class="sub">Clear tasks save credits. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Use a simple five-part recipe so Manus does the right job the first time.</p>
+
+      <h3>The task recipe</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Part</th><th>Say…</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Goal</strong></td><td>What you want done, in one sentence.</td></tr>
+          <tr><td><strong>Context</strong></td><td>Who it's for and why. Attach any files it should use.</td></tr>
+          <tr><td><strong>Sources</strong></td><td>Where to look (or not), like "official websites only."</td></tr>
+          <tr><td><strong>Deliverable</strong></td><td>The exact output: a table, a 1-page report, slides, a website.</td></tr>
+          <tr><td><strong>Limits</strong></td><td>How long, how many items, what not to do, "ask me before…"</td></tr>
+        </tbody>
+      </table></div>
+      <div class="code"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Goal: Help me choose a laptop for learning computers and AI.
+Context: I'm a beginner. Budget up to $700. I'll use Google Docs, Zoom and AI chat tools.
+Sources: Use recent reviews from well-known tech sites and the makers' official pages.
+Deliverable: A 1-page report comparing 3 laptops in a table (price, battery, screen, pros, cons) and one recommendation in plain words.
+Limits: Don't buy anything or create any accounts. Ask me if anything is unclear.</code></pre></div>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Use the prompting guide's "best prompt engineer" trick: ask Gemini or Claude to improve your Manus task first, then paste the improved version into Manus.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A task written with all five parts, and a result that needed no redo.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What are the five parts of a good task?</summary><p>Goal, Context, Sources, Deliverable, Limits.</p></details>
+        <details><summary>2. Why add "Don't buy anything or create accounts"?</summary><p>It sets safe limits on what the agent may do.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-3" data-level="3"><label for="done-3">Mark Level 3 complete</label><span class="done-msg">Clear tasks! 🎯</span></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level" id="level-4" aria-labelledby="h-l4">
+      <div class="level-head"><span class="badge">L4</span><div><h2 id="h-l4">Research, reports and slides</h2><p class="sub">Manus's sweet spot. About 20 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Get a researched report and a slide deck, and check the sources.</p>
+
+      <h3>Try these</h3>
+      <div class="code"><div class="bar"><span>Research report</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Research how small churches in Florida use Google Workspace and Zoom for Bible studies. Write a 2-page report with headings, a summary at the top, and links to every source.</code></pre></div>
+      <div class="code"><div class="bar"><span>Slides</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Make an 8-slide presentation called "Getting Started with Gmail" for adult beginners. Big text, one idea per slide, simple pictures, and speaker notes. Export as PowerPoint.</code></pre></div>
+      <div class="code"><div class="bar"><span>Spreadsheet</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Make a spreadsheet of 15 free online courses for learning Google Docs, Sheets and Drive. Columns: course name, provider, link, length, level, certificate (yes/no).</code></pre></div>
+
+      <h3>Check the work</h3>
+      <ol class="steps">
+        <li>Click several source links. Do they really say what the report says?</li>
+        <li>Check names, prices and dates on the official websites.</li>
+        <li>Ask Manus to fix anything wrong: <code>The price for item 3 is wrong; please check the official site and update the table.</code></li>
+      </ol>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Trusting a nice-looking report without checking. Agents can still get facts wrong or use old pages. <strong>Fix:</strong> spot-check the sources every time. Check every Bible verse word for word in your KJV.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A report with working source links, a slide deck you opened in PowerPoint or Google Slides, and at least one fact you checked yourself.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What should every research report include?</summary><p>Links to its sources.</p></details>
+        <details><summary>2. A price in the report looks wrong. What do you do?</summary><p>Check the official site and ask Manus to fix it.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-4" data-level="4"><label for="done-4">Mark Level 4 complete</label><span class="done-msg">Researcher! 🔬</span></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="level" id="level-5" aria-labelledby="h-l5">
+      <div class="level-head"><span class="badge">L5</span><div><h2 id="h-l5">Build a website or small app</h2><p class="sub">From an idea to a live page. About 20 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Have Manus build a simple website, then improve it and publish it.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Give a clear build task:</li>
+      </ol>
+      <div class="code"><div class="bar"><span>Build task</span><button class="copy" type="button">Copy</button></div><pre><code data-lang="text">Build a one-page website for "Perry Bible Study," a weekly group that meets on Zoom on Tuesdays at 7 PM Eastern. Include a welcome, what to expect, a "Join on Zoom" button linking to https://perdana-llc.github.io/zoom/, and links to these guides: https://my-blue-ocean.github.io/zoom.guide/ and https://my-blue-ocean.github.io/gmail.guide/. Dark blue theme, big readable text, works on phones. One index.html file.</code></pre></div>
+      <ol class="steps" start="2">
+        <li>Preview the result. Ask for changes: <code>Make the Zoom button bigger and add a prayer request section.</code></li>
+        <li>Publish it: Manus may offer to deploy it and give you a link. Or download <code>index.html</code> and publish it free with GitHub Pages (see the GitHub Pages guide).</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Downloading the file and hosting it on GitHub Pages means you own the site, even if you stop using Manus.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A working one-page site with your changes, live at a link that opens on your phone.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. How do you change the website?</summary><p>Ask for changes in plain words in the same task.</p></details>
+        <details><summary>2. Why host it yourself on GitHub Pages?</summary><p>So you own the site even if you stop using Manus.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-5" data-level="5"><label for="done-5">Mark Level 5 complete</label><span class="done-msg">Built! 🛠️</span></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section class="level" id="level-6" aria-labelledby="h-l6">
+      <div class="level-head"><span class="badge">L6</span><div><h2 id="h-l6">Files, scheduled tasks and sharing</h2><p class="sub">Let it work for you on a schedule. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Give Manus your own files, set up a repeating task, and share a result.</p>
+
+      <h3>Use your own files</h3>
+      <p>Click the paperclip (or <span class="ui">+</span>) to upload a file, like your lesson notes, and ask: <code>Turn these notes into a one-page handout and 5 quiz questions.</code> Remove private details first.</p>
+
+      <h3>Scheduled tasks</h3>
+      <ol class="steps">
+        <li>Look for <span class="ui">Scheduled tasks</span> (or ask: <code>Do this every Monday at 8 AM Eastern</code>).</li>
+        <li>Example: <code>Every Monday, find 3 new free webinars about using AI for small churches and send me a short list with links.</code></li>
+        <li>Check that scheduled tasks don't use more credits than you want. Pause or delete ones you don't need.</li>
+      </ol>
+
+      <h3>Share</h3>
+      <p>Use <span class="ui">Share</span> on a finished task to send a view-only link, or download the files and share them from Google Drive.</p>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>A handout made from your own notes, and one scheduled task set up (or tested once).</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What should you do before uploading your notes?</summary><p>Remove private details.</p></details>
+        <details><summary>2. What should you watch with scheduled tasks?</summary><p>How many credits they use.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-6" data-level="6"><label for="done-6">Mark Level 6 complete</label><span class="done-msg">On autopilot! ⏰</span></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section class="level" id="level-7" aria-labelledby="h-l7">
+      <div class="level-head"><span class="badge">L7</span><div><h2 id="h-l7">Hero level: safe and smart</h2><p class="sub">Use an agent wisely.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Keep control, protect your information, spend credits wisely and pick the right tool.</p>
+
+      <h3>Stay in charge</h3>
+      <ul>
+        <li><strong>Never give Manus your passwords</strong>, bank or card numbers, or Social Security number. If a site needs you to log in, do it yourself, or don't use Manus for that task.</li>
+        <li>Add limits like <code>Don't buy, send, post or sign up for anything. Ask me first.</code></li>
+        <li>Read everything before you use, send or publish it. You are responsible for it.</li>
+        <li>Upload only files you'd be comfortable storing with an outside company. Read the privacy policy.</li>
+      </ul>
+
+      <h3>Spend credits wisely</h3>
+      <ul>
+        <li>Clear tasks (Level 3) use fewer credits than vague ones.</li>
+        <li>For a quick question, use a chatbot (Gemini, Claude, ChatGPT) instead. Save Manus for multi-step jobs.</li>
+        <li>Check how many credits each task used, and set a limit in your head for each job.</li>
+      </ul>
+
+      <h3>Which tool for what?</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Job</th><th>Good choice</th></tr></thead>
+        <tbody>
+          <tr><td>Quick question or a draft email</td><td>Gemini, Claude or ChatGPT</td></tr>
+          <tr><td>Answers only from your own documents</td><td>NotebookLM</td></tr>
+          <tr><td>Big research report with sources</td><td>Manus, or Deep Research in Gemini, Claude or ChatGPT</td></tr>
+          <tr><td>Many steps that end in files (table + slides + site)</td><td>Manus</td></tr>
+          <tr><td>Building software on your own computer</td><td>Antigravity or Claude Code</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your own "agent rules" written at the top of a Google Doc, and one multi-step task done safely within your credit limit.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Should you give Manus your passwords?</summary><p>Never. Log in yourself, or don't use Manus for that task.</p></details>
+        <details><summary>2. When is a chatbot better than Manus?</summary><p>For quick questions and short drafts. Save Manus for multi-step jobs.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-7" data-level="7"><label for="done-7">Mark Level 7 complete</label><span class="done-msg">You're a Manus hero! 🦸</span></div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="level" id="troubleshooting" aria-labelledby="h-tr">
+      <div class="level-head"><span class="badge">?</span><div><h2 id="h-tr">Troubleshooting</h2><p class="sub">Common problems and how to fix them.</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>"Not enough credits"</strong></td><td>Daily or monthly credits used up</td><td>Wait for the daily refresh, make the task smaller, or upgrade.</td></tr>
+          <tr><td><strong>The task went the wrong way</strong></td><td>Vague task</td><td>Stop it, then restart with the five-part recipe.</td></tr>
+          <tr><td><strong>It's stuck on a website</strong></td><td>A login, CAPTCHA or blocked page</td><td>Tell it to skip that site and use another source.</td></tr>
+          <tr><td><strong>Facts look wrong or old</strong></td><td>Old or unreliable pages</td><td>Ask it to use official sites only and give dates for each source.</td></tr>
+          <tr><td><strong>Taking very long</strong></td><td>A big task</td><td>Let it run, or split the job into smaller tasks.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Still stuck?</span>Check the help pages at <a href="https://manus.im" target="_blank" rel="noopener">manus.im</a>.</p></div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="level" id="cheat-sheet" aria-labelledby="h-cs">
+      <div class="level-head"><span class="badge">★</span><div><h2 id="h-cs">Cheat sheet</h2><p class="sub">Everything on one screen. Print this section for your desk.</p></div></div>
+      <div class="cheat">
+        <div><h4>Start</h4><ul><li><code>manus.im</code> or the app</li><li>Credits pay for work</li><li>Free = daily credits</li><li>Start small</li></ul></div>
+        <div><h4>Task recipe</h4><ul><li><strong>Goal</strong></li><li><strong>Context</strong> (+ files)</li><li><strong>Sources</strong></li><li><strong>Deliverable</strong></li><li><strong>Limits</strong></li></ul></div>
+        <div><h4>Great for</h4><ul><li>Research reports with links</li><li>Tables and spreadsheets</li><li>Slide decks</li><li>One-page websites</li><li>Scheduled tasks</li></ul></div>
+        <div><h4>Stay safe</h4><ul><li>No passwords or account numbers</li><li>"Ask me before buying, sending, posting"</li><li>Check sources</li><li>Read before you use it</li></ul></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="level" id="glossary" aria-labelledby="h-gl">
+      <div class="level-head"><span class="badge">A–Z</span><div><h2 id="h-gl">Glossary</h2><p class="sub">Every term in this guide, in plain English.</p></div></div>
+      <dl class="gloss">
+        <dt>AI agent</dt><dd>An AI that takes many steps on its own to finish a job.</dd>
+        <dt>Cloud computer (sandbox)</dt><dd>Manus's own computer on the internet, where it browses and works.</dd>
+        <dt>Credits</dt><dd>Units Manus uses to pay for work. Bigger tasks use more.</dd>
+        <dt>Deliverable</dt><dd>The finished thing you want: a report, table, slides or site.</dd>
+        <dt>Deploy</dt><dd>Put a website online so others can visit it.</dd>
+        <dt>Manus</dt><dd>An AI agent that does multi-step tasks and delivers files.</dd>
+        <dt>Plan</dt><dd>The to-do list Manus makes before working.</dd>
+        <dt>Scheduled task</dt><dd>A task Manus repeats on a schedule, like every Monday.</dd>
+        <dt>Task</dt><dd>One job you give Manus.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Manus: Zero to Hero · A beginner's guide. Manus is new and changes often, including its plans, credits and ownership, so when in doubt, check <a href="https://manus.im" target="_blank" rel="noopener">manus.im</a>.</p>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var root = document.documentElement;
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+    themeIcon.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = store.get("ghp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("ghp-theme", next);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var toc = document.getElementById("toc");
+  var scrim = document.getElementById("scrim");
+  function setMenu(open){
+    toc.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close table of contents" : "Open table of contents");
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!toc.classList.contains("open")); });
+  scrim.addEventListener("click", function(){ setMenu(false); });
+  toc.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && toc.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* Reading progress + back to top */
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    toTop.classList.toggle("show", window.scrollY > 800);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand").focus();
+  });
+
+  /* Scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 140, current = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function(a, i){
+      a.classList.toggle("active", i === current);
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Level completion */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".complete input"));
+  var KEY = "ghp-complete";
+  var done = {};
+  try { done = JSON.parse(store.get(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  function refresh(){
+    var count = 0;
+    boxes.forEach(function(b){
+      var lvl = b.getAttribute("data-level");
+      b.checked = !!done[lvl];
+      if (b.checked) count++;
+      var link = document.querySelector('#tocList a[href="#level-' + lvl + '"]');
+      if (link) {
+        link.classList.toggle("done", b.checked);
+        link.querySelector(".dot").textContent = b.checked ? "✓" : lvl;
+      }
+    });
+    document.getElementById("overallText").textContent = count + " of " + boxes.length + " levels complete";
+    document.getElementById("overallMeter").style.width = (count / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      done[b.getAttribute("data-level")] = b.checked;
+      store.set(KEY, JSON.stringify(done));
+      refresh();
+    });
+  });
+  refresh();
+
+  /* Syntax coloring (works on already-escaped text) */
+  function highlight(code){
+    var lang = code.getAttribute("data-lang");
+    var src = code.innerHTML, out = src;
+    if (lang === "html") {
+      out = src.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;[!?\/]?[\w:-]+)|("[^"\n]*")|(\s)([\w:-]+)(?==)/g, function(m, com, tag, str, sp, attr){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (tag) return '<span class="tok-tag">' + tag + '</span>';
+        if (str) return '<span class="tok-str">' + str + '</span>';
+        if (attr) return sp + '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }).replace(/(\??\/?&gt;)/g, '<span class="tok-tag">$1</span>');
+    } else if (lang === "css") {
+      out = src.replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,6})/g, function(m, com, prop, hex){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (prop) return '<span class="tok-attr">' + prop + '</span>';
+        if (hex) return '<span class="tok-str">' + hex + '</span>';
+        return m;
+      });
+    } else if (lang === "shell") {
+      out = src.split("\n").map(function(line){
+        if (/^\s*#/.test(line)) return '<span class="tok-com">' + line + '</span>';
+        return line.replace(/^(\s*)(git|cd|dig)\b/, '$1<span class="tok-cmd">$2</span>')
+                   .replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+      }).join("\n");
+    } else if (lang === "yaml") {
+      out = src.replace(/^([\w-]+)(:)/gm, '<span class="tok-attr">$1</span>$2');
+    }
+    code.innerHTML = out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("pre code[data-lang]"), highlight);
+
+  /* Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.closest(".code").querySelector("code").textContent;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch(e){ btn.textContent = "Press Ctrl+C"; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
